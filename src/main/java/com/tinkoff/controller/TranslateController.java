@@ -1,31 +1,27 @@
 package com.tinkoff.controller;
 
-import com.tinkoff.feign.TranslateFeign;
+import com.tinkoff.dto.RequestDto;
+import com.tinkoff.dto.ResponseDto;
+import com.tinkoff.service.TranslateService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/")
 public class TranslateController {
 
-    @Value("${feign.key}")
-    private String KEY;
-
-    private final TranslateFeign translateFeign;
+    private final TranslateService translateService;
 
     @Autowired
-    public TranslateController(TranslateFeign translateFeign) {
-        this.translateFeign = translateFeign;
+    public TranslateController(TranslateService translateService) {
+        this.translateService = translateService;
     }
 
     @RequestMapping(value = "/translate", method = RequestMethod.GET)
-    public String getTranslate(@RequestParam("text") String text, @RequestParam("from") String from,
-                               @RequestParam("to") String to) {
-
-        return translateFeign.getTranslate(KEY, from + "-" + to, text);
+    public ResponseDto getTranslate(@ModelAttribute RequestDto requestDto) {
+        return translateService.getTranslate(requestDto);
     }
 }
