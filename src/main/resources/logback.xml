@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration debug="true">
+
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+    <logger name="org.springframework.web" level="DEBUG"/>
+
+    <property name="LOG_DIR" value="logs"/>
+    <property name="PATTERN" value="%d{dd.MM.yyyy HH:mm:ss} [%t] [%-5p] %32.32c - %m%n"/>
+    <property name="ROLLING_FILE_NAME_PATTERN_SUFFIX" value="%d{dd.MM.yyyy}.%i.log.gz"/>
+
+    <!-- Service -->
+    <appender name="service.info" class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>INFO</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+
+        <file>${LOG_DIR}/info.log</file>
+        <append>true</append>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${PATTERN}</pattern>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/info-${ROLLING_FILE_NAME_PATTERN_SUFFIX}</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+
+    </appender>
+
+    <logger name="com.tinkoff.service" additivity="false" level="DEBUG">
+        <appender-ref ref="service.info"/>
+    </logger>
+
+</configuration>

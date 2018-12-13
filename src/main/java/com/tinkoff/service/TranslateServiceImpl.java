@@ -2,14 +2,17 @@ package com.tinkoff.service;
 
 import com.tinkoff.dto.RequestDto;
 import com.tinkoff.feign.TranslateFeign;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalTime;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class TranslateServiceImpl implements TranslateService {
 
@@ -40,6 +43,7 @@ public class TranslateServiceImpl implements TranslateService {
     }
 
     private String getTranslateWord(String word, String lang) {
+        log.info("Старт перевода слова: " + word + ". Направление перевода: " + lang + ". Время: " + LocalTime.now());
         return translateFeign.getTranslate(KEY, lang, word).getText();
     }
 
