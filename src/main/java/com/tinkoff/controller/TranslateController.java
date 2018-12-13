@@ -1,7 +1,6 @@
 package com.tinkoff.controller;
 
 import com.tinkoff.dto.RequestDto;
-import com.tinkoff.dto.ResponseDto;
 import com.tinkoff.service.TranslateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -21,7 +20,7 @@ public class TranslateController {
     }
 
     @RequestMapping(value = "/translate", method = RequestMethod.GET)
-    public ResponseDto getTranslate(@ModelAttribute RequestDto requestDto) {
+    public String getTranslate(@ModelAttribute RequestDto requestDto) {
         return translateService.getTranslate(requestDto);
     }
 }
