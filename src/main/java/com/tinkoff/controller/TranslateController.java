@@ -19,6 +19,9 @@ public class TranslateController {
         this.translateService = translateService;
     }
 
+    /*
+    * Перевод
+    */
     @RequestMapping(value = "/translate", method = RequestMethod.GET)
     public String getTranslate(@ModelAttribute RequestDto requestDto) {
         return translateService.getTranslate(requestDto);
